@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Supporters CI Maroc – CAN 2025</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Plateforme d’informations et de coordination des supporters ivoiriens au Maroc pour la CAN 2025." />
+
+  <!-- Police Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --orange-ci: #ff7900;
+      --green-ci: #009e60;
+      --bg-dark: #0b0b0f;
+      --text-light: #f8f8f8;
+      --text-muted: #b3b3b3;
+      --border-soft: #2c2c35;
+      --bg-card: #15151f;
+      --bg-section: #0f1018;
+      --accent-maroc: #c0392b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #151623 0%, #050509 45%, #020107 100%);
+      color: var(--text-light);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.2rem;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(90deg, rgba(5,5,10,0.95), rgba(10,10,18,0.95));
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      gap: 1rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0, #ff7900 35%, #009e60 70%, #000 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.8rem;
+    }
+
+    .logo-text strong {
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 0.85rem;
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--orange-ci), var(--green-ci));
+      transition: width 0.18s ease-out;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.5rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background 0.12s ease-out, border 0.12s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange-ci), var(--green-ci));
+      color: #000;
+      box-shadow: 0 0 18px rgba(255, 121, 0, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 24px rgba(255, 121, 0, 0.6);
+    }
+
+    .btn-outline {
+      border-color: rgba(255,255,255,0.18);
+      background: transparent;
+      color: var(--text-light);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.05);
+    }
+
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .burger span {
+      width: 20px;
+      height: 2px;
+      background: #fff;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.02);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge span.flag {
+      font-size: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 span.highlight {
+      background: linear-gradient(120deg, #ffffff, #ffcc80, #ff7900);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-info-line {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .hero-info-line span.dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      display: inline-block;
+    }
+
+    .ticker {
+      margin-top: 1.3rem;
+      font-size: 0.78rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(90deg, rgba(255,121,0,0.1), rgba(0,158,96,0.08));
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .ticker span.label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Hero Right */
+    .hero-card {
+      background: radial-gradient(circle at top, #26253a 0%, #141420 40%, #090910 100%);
+      border-radius: 20px;
+      padding: 1.1rem 1.1rem 1rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 26px 60px rgba(0,0,0,0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-status {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #00e676;
+      box-shadow: 0 0 10px rgba(0,230,118,0.8);
+    }
+
+    .hero-chip {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-stat-box {
+      padding: 0.55rem 0.6rem;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-stat-label {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-stat-value {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .hero-mini {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+    }
+
+    .hero-group-pill {
+      font-size: 0.7rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .hero-group-pill span.name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-gradient-orb {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,121,0,0.2) 0, transparent 70%);
+      top: -40px;
+      right: -40px;
+      pointer-events: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 2.3rem 0;
+    }
+
+    section:nth-of-type(even) {
+      background: var(--bg-section);
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 540px;
+    }
+
+    /* Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      padding: 0.95rem 0.95rem 1rem;
+      font-size: 0.85rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.06), transparent 55%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .card-icon {
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      font-size: 0.9rem;
+    }
+
+    .card-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card-meta {
+      margin-top: 0.4rem;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    /* Match list */
+    .match-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .match-card {
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      padding: 0.85rem 0.9rem;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .match-teams {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .match-meta {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .match-meta span {
+      display: inline-block;
+      margin-right: 0.4rem;
+    }
+
+    .match-footer {
+      margin-top: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Group buttons */
+    .group-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .group-btn {
+      border-radius: 999px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.8rem;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: background 0.12s ease-out, transform 0.12s ease-out, box-shadow 0.12s ease-out;
+    }
+
+    .group-btn span.label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .group-btn:hover {
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 30px rgba(0,0,0,0.55);
+    }
+
+    /* Partner logos */
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .partner-box {
+      border-radius: 12px;
+      border: 1px dashed rgba(255,255,255,0.18);
+      padding: 0.7rem;
+      font-size: 0.78rem;
+      text-align: center;
+      color: var(--text-muted);
+      background: rgba(0,0,0,0.4);
+    }
+
+    /* Ambassador block */
+    .ambassador-block {
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      padding: 1rem;
+      background: radial-gradient(circle at top left, rgba(255,121,0,0.1), transparent 60%);
+      font-size: 0.85rem;
+      display: grid;
+      grid-template-columns: minmax(0,2fr) minmax(0,1.2fr);
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .ambassador-note {
+      font-style: italic;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .ambassador-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .ambassador-aside {
+      font-size: 0.8rem;
+      background: rgba(0,0,0,0.4);
+      border-radius: 12px;
+      padding: 0.7rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      background: #050509;
+      padding: 1.8rem 0 1.2rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.2fr;
+      gap: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text-light);
+    }
+
+    .footer-links a {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+      .burger {
+        display: flex;
+      }
+      .header-inner {
+        padding-inline: 0.2rem;
+      }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-card {
+        max-width: 380px;
+        margin: 0 auto;
+      }
+      .match-list {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .group-buttons {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .partners-grid {
+        grid-template-columns: repeat(3, minmax(0,1fr));
+      }
+      .ambassador-block {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .footer-grid {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .match-list,
+      .cards-grid,
+      .group-buttons,
+      .partners-grid {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .hero {
+        padding-top: 1.3rem;
+      }
+      .hero h1 {
+        font-size: 1.7rem;
+      }
+      .section-title {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo-area">
+          <div class="logo-icon">🐘</div>
+          <div class="logo-text">
+            <strong>Supporters CI Maroc</strong>
+            <span>CAN 2025 · Plateforme Fan</span>
+          </div>
+        </div>
+        <nav>
+          <a href="#programme">Programme</a>
+          <a href="#guide">Fan Guide</a>
+          <a href="#fanzone">Fan Zone</a>
+          <a href="#ambassade">Ambassade CI</a>
+          <a href="#groupes">Groupes WhatsApp</a>
+          <a href="#partenaires">Partenaires</a>
+          <button class="btn btn-outline" onclick="window.location.href='#groupes'">
+            Rejoindre la communauté
+          </button>
+        </nav>
+        <div class="burger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left -->
+          <div>
+            <div class="badge">
+              <span class="flag">🇨🇮</span>
+              <span class="flag">🇲🇦</span>
+              <span>Supporters ivoiriens au Maroc – CAN 2025</span>
+            </div>
+            <h1>
+              La <span class="highlight">plateforme d’échange et d’informations</span> des supporters de la Côte d’Ivoire au Maroc.
+            </h1>
+            <p class="hero-sub">
+              Retrouvez en un seul endroit les infos officielles, les bons plans, les points de rassemblement et les groupes WhatsApp pour vivre la CAN 2025 dans les meilleures conditions.
+            </p>
+            <div class="hero-cta">
+              <button class="btn btn-primary" onclick="window.location.href='#groupes'">
+                📱 Rejoindre les groupes WhatsApp
+              </button>
+              <button class="btn btn-outline" onclick="window.location.href='#programme'">
+                📅 Voir le programme des matchs
+              </button>
+            </div>
+            <div class="hero-info-line">
+              <span>Infos officielles &amp; communauté 225</span>
+              <span class="dot"></span>
+              <span>Coordination Fan Zone &amp; déplacements</span>
+              <span class="dot"></span>
+              <span>En lien avec l’Ambassade de CI au Maroc</span>
+            </div>
+            <div class="ticker">
+              <span>🔔</span>
+              <span class="label">Dernière info</span>
+              <span>Points de rassemblement officiels en cours de validation avec l’Ambassade.</span>
+            </div>
+          </div>
+
+          <!-- Right -->
+          <div>
+            <div class="hero-card">
+              <div class="hero-gradient-orb"></div>
+              <div class="hero-card-header">
+                <div class="hero-status">
+                  <span class="hero-status-dot"></span>
+                  Plateforme supporters – Mode Préparation
+                </div>
+                <div class="hero-chip">CAN 2025 · Maroc</div>
+              </div>
+              <div class="hero-stats">
+                <div class="hero-stat-box">
+                  <div class="hero-stat-label">Supporters attendus</div>
+                  <div class="hero-stat-value">+2 000</div>
+                </div>
+                <div class="hero-stat-box">
+                  <div class="hero-stat-label">Villes clés</div>
+                  <div class="hero-stat-value">Rabat, Casa, Tanger…</div>
+                </div>
+                <div class="hero-stat-box">
+                  <div class="hero-stat-label">Groupes actifs</div>
+                  <div class="hero-stat-value">5+</div>
+                </div>
+              </div>
+              <p class="hero-mini">
+                Accédez aux groupes thématiques pour organiser votre séjour et vos déplacements :
+              </p>
+              <div class="hero-groups">
+                <div class="hero-group-pill">
+                  <span class="name">Groupe principal · Infos officielles</span>
+                  <span>➡️</span>
+                </div>
+                <div class="hero-group-pill">
+                  <span class="name">Logement &amp; hébergement</span>
+                  <span>🏨</span>
+                </div>
+                <div class="hero-group-pill">
+                  <span class="name">Transport &amp; co-voiturage</span>
+                  <span>🚕</span>
+                </div>
+                <div class="hero-group-pill">
+                  <span class="name">Fan Zone &amp; ambiance</span>
+                  <span>🎉</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMME -->
+    <section id="programme">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Programme des Éléphants</span>
+          <h2 class="section-title">Calendrier des matchs de la Côte d’Ivoire</h2>
+          <p class="section-sub">
+            Retrouvez ici les dates, lieux et stades des matchs de la Côte d’Ivoire durant la CAN 2025 au Maroc. 
+            Les informations seront mises à jour dès l’officialisation du calendrier.
+          </p>
+        </div>
+
+        <div class="match-list">
+          <!-- Match 1 - exemple à adapter -->
+          <article class="match-card">
+            <div class="match-teams">🇨🇮 Côte d’Ivoire vs …</div>
+            <div class="match-meta">
+              <span>📍 Ville : à confirmer</span><br>
+              <span>🏟️ Stade : à confirmer</span><br>
+              <span>📆 Date : à confirmer</span> · <span>🕒 Heure : –</span>
+            </div>
+            <div class="match-footer">
+              <span class="tag">Info à venir</span>
+              <button class="btn btn-outline" style="padding: 0.2rem 0.6rem; font-size: 0.72rem;">
+                Détails transport
+              </button>
+            </div>
+          </article>
+
+          <article class="match-card">
+            <div class="match-teams">🇨🇮 Côte d’Ivoire vs …</div>
+            <div class="match-meta">
+              <span>📍 Ville : à confirmer</span><br>
+              <span>🏟️ Stade : à confirmer</span><br>
+              <span>📆 Date : à confirmer</span> · <span>🕒 Heure : –</span>
+            </div>
+            <div class="match-footer">
+              <span class="tag">Info à venir</span>
+              <button class="btn btn-outline" style="padding: 0.2rem 0.6rem; font-size: 0.72rem;">
+                Détails transport
+              </button>
+            </div>
+          </article>
+
+          <article class="match-card">
+            <div class="match-teams">🇨🇮 Côte d’Ivoire vs …</div>
+            <div class="match-meta">
+              <span>📍 Ville : à confirmer</span><br>
+              <span>🏟️ Stade : à confirmer</span><br>
+              <span>📆 Date : à confirmer</span> · <span>🕒 Heure : –</span>
+            </div>
+            <div class="match-footer">
+              <span class="tag">Info à venir</span>
+              <button class="btn btn-outline" style="padding: 0.2rem 0.6rem; font-size: 0.72rem;">
+                Détails transport
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAN GUIDE -->
+    <section id="guide">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Fan Guide Maroc 2025</span>
+          <h2 class="section-title">Préparez votre séjour en toute sérénité</h2>
+          <p class="section-sub">
+            Hébergement, transport, change, sécurité, activités… Nous centralisons les informations utiles 
+            pour accompagner les supporters ivoiriens pendant leur expérience au Maroc.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">🏨</div>
+            <h3 class="card-title">Hébergement</h3>
+            <p class="card-text">
+              Liste d’hôtels, résidences et appartements recommandés par la communauté 
+              avec une fourchette de prix, par ville (Rabat, Casablanca, Tanger, Marrakech…).
+            </p>
+            <div class="card-meta">Mise à jour progressive en fonction des retours des supporters.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🚕</div>
+            <h3 class="card-title">Transport & déplacements</h3>
+            <p class="card-text">
+              Infos sur les taxis, trains ONCF, bus, VTC et navettes vers les stades. 
+              Partage de bons plans et organisation de co-voiturage entre supporters.
+            </p>
+            <div class="card-meta">Conseils d’itinéraires et repères autour des stades.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">💱</div>
+            <h3 class="card-title">Change & moyens de paiement</h3>
+            <p class="card-text">
+              Taux de change approximatifs, bonnes pratiques pour retirer de l’argent, 
+              zones de confiance pour le change, cartes & paiements digitaux.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🛂</div>
+            <h3 class="card-title">Documents & formalités</h3>
+            <p class="card-text">
+              Rappels sur les documents à prévoir, durée de séjour, règles à respecter 
+              et informations utiles partagées par l’Ambassade de Côte d’Ivoire au Maroc.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3 class="card-title">Sécurité & urgences</h3>
+            <p class="card-text">
+              Liste des numéros d’urgence, recommandations générales, 
+              consignes officielles et canaux de contact en cas de souci.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🍛</div>
+            <h3 class="card-title">Bons plans & loisirs</h3>
+            <p class="card-text">
+              Restaurants africains, lieux festifs, activités touristiques 
+              et bons plans pour profiter du Maroc en dehors des matchs.
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.1rem;">
+          <button class="btn btn-outline">
+            📘 Télécharger le Fan Guide (PDF) – à venir
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAN ZONE -->
+    <section id="fanzone">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Fan Zone 225</span>
+          <h2 class="section-title">Ambiance, chants et points de rassemblement</h2>
+          <p class="section-sub">
+            Coordonnons l’ambiance des supporters ivoiriens : dress code, chants, 
+            animations et Fan Zones officielles par ville.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">📍</div>
+            <h3 class="card-title">Points de ralliement</h3>
+            <p class="card-text">
+              Lieux de rassemblement avant les matchs (cafés, places, fan zones), 
+              avec plans et horaires de départ vers les stades.
+            </p>
+            <div class="card-meta">Rabat · Casablanca · Tanger · Marrakech · autres villes.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🎤</div>
+            <h3 class="card-title">Chants & animations</h3>
+            <p class="card-text">
+              Répétitions de chants, slogans, chorégraphies et consignes d’ambiance pour 
+              pousser les Éléphants dans une même voix.
+            </p>
+            <div class="card-meta">Vidéos des chants intégrées prochainement.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">📸</div>
+            <h3 class="card-title">Galerie supporters</h3>
+            <p class="card-text">
+              Photos et vidéos des moments forts de la communauté 225 au Maroc : 
+              avant, pendant et après les matchs.
+            </p>
+            <div class="card-meta">Souvenirs partagés avec l’accord des participants.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AMBASSADE -->
+    <section id="ambassade">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Ambassade de Côte d’Ivoire au Maroc</span>
+          <h2 class="section-title">Espace officiel & informations diplomatiques</h2>
+          <p class="section-sub">
+            Cet espace est dédié aux messages officiels, recommandations et numéros utiles
+            communiqués par l’Ambassade de la République de Côte d’Ivoire au Maroc.
+          </p>
+        </div>
+
+        <div class="ambassador-block">
+          <div>
+            <h3 class="card-title">Mot de l’Ambassade</h3>
+            <p>
+              « La communauté ivoirienne au Maroc et les supporters venus de tous horizons 
+              sont les bienvenus. L’Ambassade se tient à vos côtés pour que cette CAN 2025 
+              soit une fête du football, vécue dans la fraternité, le respect des lois du pays 
+              hôte et la fierté des couleurs nationales. »
+            </p>
+            <p class="ambassador-note">
+              Ce texte est un exemple de message. Le contenu définitif sera validé ou adapté 
+              par l’Ambassade.
+            </p>
+            <p class="ambassador-meta">
+              📍 Ambassade de la République de Côte d’Ivoire au Royaume du Maroc – Rabat<br>
+              📞 Contacts d’urgence : à préciser<br>
+              ✉️ Email : à préciser
+            </p>
+          </div>
+          <div class="ambassador-aside">
+            <strong>Documents & infos officielles</strong>
+            <ul style="margin-top: 0.4rem; padding-left: 1.1rem;">
+              <li>Recommandations générales aux supporters</li>
+              <li>Rappels sur les documents administratifs</li>
+              <li>Consignes en cas de perte de papiers</li>
+              <li>Numéros utiles (police, ambulance, etc.)</li>
+            </ul>
+            <div style="margin-top: 0.6rem;">
+              <button class="btn btn-outline" style="width: 100%;">
+                📄 Télécharger les infos officielles (PDF) – à venir
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GROUPES WHATSAPP -->
+    <section id="groupes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Communauté 225</span>
+          <h2 class="section-title">Rejoindre les groupes WhatsApp</h2>
+          <p class="section-sub">
+            Les discussions et échanges se font au sein de plusieurs groupes thématiques. 
+            Le groupe principal est réservé aux annonces officielles, les sous-groupes 
+            à l’organisation pratique et à la vie de la communauté.
+          </p>
+        </div>
+
+        <div class="group-buttons">
+          <button class="group-btn" onclick="window.open('https://wa.me/0000000000','_blank')">
+            <span class="label">Groupe principal · Infos officielles</span>
+            <span>📢</span>
+          </button>
+
+          <button class="group-btn" onclick="window.open('https://wa.me/0000000000','_blank')">
+            <span class="label">Logement & hébergement</span>
+            <span>🏨</span>
+          </button>
+
+          <button class="group-btn" onclick="window.open('https://wa.me/0000000000','_blank')">
+            <span class="label">Transport & co-voiturage</span>
+            <span>🚕</span>
+          </button>
+
+          <button class="group-btn" onclick="window.open('https://wa.me/0000000000','_blank')">
+            <span class="label">Fan Zone & ambiance</span>
+            <span>🎉</span>
+          </button>
+
+          <button class="group-btn" onclick="window.open('https://wa.me/0000000000','_blank')">
+            <span class="label">Urgences & services</span>
+            <span>🛟</span>
+          </button>
+
+          <button class="group-btn" onclick="window.open('https://wa.me/0000000000','_blank')">
+            <span class="label">Loisirs & découverte du Maroc</span>
+            <span>🗺️</span>
+          </button>
+        </div>
+
+        <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.7rem;">
+          🔒 Pour préserver la qualité des échanges, chaque groupe dispose de règles simples (respect, pas de spam, 
+          pas de contenus hors-sujet). Les liens définitifs seront communiqués après validation.
+        </p>
+      </div>
+    </section>
+
+    <!-- PARTENAIRES -->
+    <section id="partenaires">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Partenaires & sponsors</span>
+          <h2 class="section-title">Soutenir et accompagner les supporters 225</h2>
+          <p class="section-sub">
+            Hôtels, restaurants, transporteurs, services financiers et marques peuvent 
+            devenir partenaires de la communauté des supporters ivoiriens au Maroc.
+          </p>
+        </div>
+
+        <div class="partners-grid">
+          <div class="partner-box">
+            Espace partenaire hôtelier<br><small>(logo & lien site)</small>
+          </div>
+          <div class="partner-box">
+            Espace partenaire transport<br><small>(navettes, VTC, etc.)</small>
+          </div>
+          <div class="partner-box">
+            Espace partenaire restauration<br><small>(cuisine africaine & ivoirienne)</small>
+          </div>
+          <div class="partner-box">
+            Espace partenaire financier<br><small>(transfert d’argent, banques)</small>
+          </div>
+          <div class="partner-box">
+            Espace partenaire télécom<br><small>(à définir)</small>
+          </div>
+          <div class="partner-box">
+            Espace marque sportive<br><small>(maillots, accessoires)</small>
+          </div>
+          <div class="partner-box">
+            Espace média & communication<br><small>(radios, TV, pages digitales)</small>
+          </div>
+          <div class="partner-box">
+            Votre logo ici<br><small>Devenez partenaire de la plateforme</small>
+          </div>
+        </div>
+
+        <div style="margin-top: 1rem;">
+          <button class="btn btn-outline">
+            🤝 Devenir partenaire – Contactez-nous
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo-area" style="margin-bottom: 0.4rem;">
+            <div class="logo-icon" style="width: 30px; height: 30px; font-size: 0.9rem;">🐘</div>
+            <div class="logo-text">
+              <strong>Supporters CI Maroc</strong>
+              <span style="font-size: 0.75rem;">Plateforme communautaire · CAN 2025</span>
+            </div>
+          </div>
+          <p>
+            Plateforme d’échange, d’informations et de coordination destinée aux 
+            supporters ivoiriens présents au Maroc durant la CAN 2025.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title">Navigation</div>
+          <div class="footer-links">
+            <a href="#accueil">Accueil</a>
+            <a href="#programme">Programme</a>
+            <a href="#guide">Fan Guide</a>
+            <a href="#fanzone">Fan Zone</a>
+            <a href="#ambassade">Ambassade CI</a>
+            <a href="#groupes">Groupes WhatsApp</a>
+            <a href="#partenaires">Partenaires</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-title">Contacts</div>
+          <p>
+            ✉️ Email : contact@supportersci-maroc.com (exemple) <br>
+            📱 WhatsApp : +212 XX XX XX XX (exemple) <br>
+            📍 Maroc – Villes hôtes de la CAN 2025
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Supporters CI Maroc – Tous droits réservés.</span>
+        <span>Plateforme communautaire non officielle de la CAF. Mentions légales &amp; CGU à venir.</span>
+      </div>
+    </div>
+
+    <script>
+      // Met à jour l’année automatiquement
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </footer>
+</body>
+</html>
